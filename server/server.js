@@ -2,7 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const mongoose = require('mongoose');
-require('dotenv').config();
+const {nanoid} = require('nanoid');
 
 //config express
 const app = express();
@@ -46,6 +46,34 @@ const upload = multer({stotage: storage});
 
 app.get('/', (req, res) => {
     res.send('Server is running');
+})
+
+app.post('/upload', upload.single('file'), async (req, res) => {
+    try{
+        if(!req.file){
+            return res.status(400).json({message: "Файл не був завантажений"})
+        }
+        const fileCode = nanoid(6);
+
+        const newFile = new FileModel({
+            filename: req.file.filename,
+            path: req.file.path,
+            code: fileCode
+
+        })
+
+        await newFile.save();
+
+        res.status(201).json({
+            code: fileCode,
+            message: "Файл успішно завантажено"
+        })
+
+
+    } catch(err){
+        console.log(err);
+        res.status(500).json({message: "Server error"})
+    }
 })
 
 app.listen(port, () => {
