@@ -76,6 +76,22 @@ app.post('/upload', upload.single('file'), async (req, res) => {
     }
 })
 
+app.get('/download/:code', async (req, res) => {
+    try{
+        const fileData = await FileModel.findOne({code: req.params,code});
+        
+        if(!fileData){
+            return res.status(404).json({message: "Файл не знайдено"})
+        }
+
+        res.download(fileData.path, fileData.filename);
+
+    } catch(err){
+        console.log(err);
+        res.status(500).json({message: "Server error"})
+    }
+})
+
 app.listen(port, () => {
     console.log(`Server is running on localhost:${port}`);
 })
