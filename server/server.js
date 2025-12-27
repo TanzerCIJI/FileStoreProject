@@ -1,13 +1,36 @@
 const express = require('express');
 const multer = require('multer');
 const path = require('path');
+const mongoose = require('mongoose');
 require('dotenv').config();
 
+//config express
 const app = express();
 
 app.use(express.json());
 
 const port = process.env.PORT || 3000;
+
+const URL_DB = process.env.URL_DB;
+mongoose.connect(URL_DB,)
+
+.then(() => console.log('DB connected'))
+.catch(err => console.log(err));
+
+const FileSchema = new mongoose.Schema({
+    filename: String,
+    path: String,
+    code: {
+        type: String,
+        unique: true
+    },
+    createAt: {
+        type: Date,
+        default: Date.now
+    }
+})
+
+const FileModel = mongoose.model('File', FileSchema);
 
 const storage =  multer.diskStorage({
     destination: (req , file , cd) => {
