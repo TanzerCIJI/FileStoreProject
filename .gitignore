@@ -74,6 +74,9 @@ web_modules/
 .cache
 .parcel-cache
 
+#files store
+uploads/
+
 # Next.js build output
 .next
 out
