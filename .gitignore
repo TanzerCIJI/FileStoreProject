@@ -74,6 +74,9 @@ web_modules/
 .cache
 .parcel-cache
 
+#files store
+uploads/
+
 # Next.js build output
 .next
 out
@@ -136,4 +139,8 @@ dist
 
 # Vite logs files
 vite.config.js.timestamp-*
+<<<<<<< HEAD
 vite.config.ts.timestamp-*
+=======
+vite.config.ts.timestamp-*
+>>>>>>> a660f4255c3e1fc1c2c540b1d1b48107d4ea7b5b
